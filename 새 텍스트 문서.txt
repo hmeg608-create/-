@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAKER | 이상혁 소개 페이지</title>
+    <style>
+        /* 글로벌 스타일 정의 */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #111111;
+            --text-sub: #666666;
+            --accent-silver: #e5e5e5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--accent-silver);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 4px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-weight: 500;
+            margin-left: 30px;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle, rgba(255,255,255,1) 60%, rgba(245,245,245,1) 100%);
+        }
+
+        .hero-sub {
+            font-size: 14px;
+            letter-spacing: 6px;
+            color: var(--text-sub);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 80px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-sub);
+            max-width: 600px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            word-break: keep-all;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--text-main);
+            margin: 15px auto 0;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        /* 업로드 구역 */
+        .upload-zone {
+            width: 100%;
+            height: 500px;
+            border: 2px dashed #ccc;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #fafafa;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-msg {
+            font-size: 14px;
+            color: #888;
+            text-align: center;
+            pointer-events: none;
+            line-height: 1.8;
+        }
+
+        .preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none; 
+        }
+
+        .btn-remove {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: none;
+            z-index: 10;
+        }
+
+        .btn-remove:hover { background: rgba(0,0,0,0.8); }
+
+        .profile-info h3 { font-size: 24px; margin-bottom: 20px; }
+        .profile-info p { color: var(--text-sub); margin-bottom: 30px; font-weight: 300; }
+        .career-list { list-style: none; }
+        .career-item { display: flex; border-bottom: 1px solid var(--accent-silver); padding: 20px 0; }
+        .career-year { width: 120px; font-weight: 700; }
+        .career-text { color: var(--text-sub); }
+
+        .quote-section { background-color: #f7f7f7; text-align: center; padding: 120px 20px; }
+        .quote-text { font-size: 24px; font-weight: 500; font-style: italic; max-width: 800px; margin: 0 auto 20px; }
+        .quote-author { font-size: 14px; color: var(--text-sub); letter-spacing: 2px; }
+
+        footer { text-align: center; padding: 60px 20px; font-size: 12px; color: #999; border-top: 1px solid var(--accent-silver); }
+
+        @media (max-width: 768px) {
+            .profile-grid { grid-template-columns: 1fr; gap: 40px; }
+            .upload-zone { height: 380px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">FAKER</div>
+        <nav>
+            <a href="#profile">PROFILE</a>
+            <a href="#career">CAREER</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <p class="hero-sub">The Unkillable Demon King</p>
+        <h1 class="hero-title">LEE SANG HYEOK</h1>
+        <p class="hero-desc">지속 가능한 위대함, e스포츠 역사상 가장 위대한 선수이자 살아있는 전설 '페이커' 이상혁을 소개합니다.</p>
+    </section>
+
+    <section id="profile" class="container">
+        <h2 class="section-title">PROFILE</h2>
+        <div class="profile-grid">
+            
+            <div class="upload-zone" id="uploadZone" onclick="triggerFileInput(event)">
+                <div class="upload-msg" id="uploadMsg">
+                    <strong>📷 여기에 페이커 사진을 올려주세요</strong><br>
+                    사진을 올리면 브라우저가 기억해 둡니다.
+                </div>
+                <img id="preview" class="preview-img" alt="페이커 이상혁">
+                <button id="removeBtn" class="btn-remove" onclick="removeImage(event)">사진 지우기</button>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" style="display:none">
+            
+            <div class="profile-info">
+                <h3>불사대마왕, 역대 최고의 선수</h3>
+                <p>10년이 넘는 시간 동안 전 세계 LoL e스포츠의 정점에서 군림해 온 T1의 미드 라이너. 그는 단순히 게임을 잘하는 선수를 넘어, 하나의 아이콘입니다.</p>
+                
+                <ul class="career-list">
+                    <li class="career-item"><span class="career-year">이름</span><span class="career-text">이상혁 (Lee Sang-hyeok)</span></li>
+                    <li class="career-item"><span class="career-year">소속팀</span><span class="career-text">T1 (Mid Laner)</span></li>
+                    <li class="career-item"><span class="career-year">생년월일</span><span class="career-text">1996년 5월 7일</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="quote" class="quote-section">
+        <p class="quote-text">"가장 중요한 것은 꺾이지 않는 마음이 아니라, 다음에도 다시 할 수 있다는 믿음입니다."</p>
+        <p class="quote-author">- Lee "Faker" Sang-hyeok -</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FAKER FAN PAGE. DESIGNED BY WORLD CLASS WEB DESIGNER.</p>
+    </footer>
+
+    <script>
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('preview');
+        const uploadMsg = document.getElementById('uploadMsg');
+        const removeBtn = document.getElementById('removeBtn');
+
+        // 💡 핵심: 페이지가 열릴 때 브라우저에 저장된 사진이 있는지 확인해서 불러옴
+        window.onload = () => {
+            const savedImage = localStorage.getItem('fakerSavedImage');
+            if (savedImage) {
+                showImage(savedImage);
+            }
+        };
+
+        function triggerFileInput(e) {
+            // 삭제 버튼을 눌렀을 때는 파일 선택창이 뜨지 않게 방지
+            if(e.target === removeBtn) return;
+            fileInput.click();
+        }
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                loadImage(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const files = e.target.files;
+            if (files.length > 0) {
+                loadImage(files[0]);
+            }
+        });
+
+        function loadImage(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('이미지 파일만 업로드할 수 있습니다!');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const imageData = e.target.result;
+                showImage(imageData);
+                
+                // 브라우저의 기억 공간(LocalStorage)에 사진 데이터 저장
+                try {
+                    localStorage.setItem('fakerSavedImage', imageData);
+                } catch (error) {
+                    alert('사진 용량이 너무 커서 브라우저가 영구 기억하지 못했습니다. 용량이 작은 사진을 써보세요!');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function showImage(src) {
+            preview.src = src;
+            preview.style.display = 'block';
+            uploadMsg.style.display = 'none';
+            uploadZone.style.border = 'none';
+            removeBtn.style.display = 'block';
+        }
+
+        function removeImage(e) {
+            e.stopPropagation(); // 부모 클릭 이벤트 막기
+            localStorage.removeItem('fakerSavedImage'); // 저장된 기억 지우기
+            preview.style.display = 'none';
+            uploadMsg.style.display = 'block';
+            uploadZone.style.border = '2px dashed #ccc';
+            removeBtn.style.display = 'none';
+            fileInput.value = ''; // 인풋 초기화
+        }
+    </script>
+</body>
+</html>
